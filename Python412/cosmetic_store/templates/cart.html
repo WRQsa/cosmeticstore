@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="cart-page">
+    <div class="container">
+        <div class="page-header">
+            <h1 class="page-title">Корзина</h1>
+        </div>
+
+        {% if cart_items %}
+        <div class="cart-content">
+            <div class="cart-items">
+                {% for item in cart_items %}
+                <div class="cart-item" data-item-id="{{ item.id }}">
+                    <div class="item-image">
+                        <img src="{{ item.image_url }}" alt="{{ item.name }}" onerror="this.style.display='none'; this.parentNode.innerHTML='<span>Фото</span>'">
+                    </div>
+                    <div class="item-details">
+                        <h3 class="item-name">{{ item.name }}</h3>
+                        <p class="item-description">{{ item.description }}</p>
+                        <div class="item-price">{{ item.price }} руб.</div>
+                    </div>
+                    <div class="item-controls">
+                        <div class="quantity-controls">
+                            <button class="quantity-btn minus" data-item-id="{{ item.id }}">-</button>
+                            <span class="quantity">{{ item.quantity }}</span>
+                            <button class="quantity-btn plus" data-item-id="{{ item.id }}">+</button>
+                        </div>
+                        <div class="item-total">
+                            {{ item.price * item.quantity }} руб.
+                        </div>
+                        <a href="{{ url_for('remove_from_cart', item_id=item.id) }}" 
+                           class="remove-btn" 
+                           onclick="return confirm('Удалить товар из корзины?')">
+                            Удалить
+                        </a>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            
+            <div class="cart-summary">
+                <div class="summary-card">
+                    <h3>Итого</h3>
+                    <div class="summary-row">
+                        <span>Товары:</span>
+                        <span>{{ total }} руб.</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Доставка:</span>
+                        <span>Бесплатно</span>
+                    </div>
+                    <div class="summary-row total">
+                        <span>К оплате:</span>
+                        <span>{{ total }} руб.</span>
+                    </div>
+                    <button class="btn btn-primary btn-large checkout-btn">
+                        <a href="{{ url_for('checkout') }}" class="btn btn-primary btn-large checkout-btn">
+                            Оформить заказ
+                        </a>
+                    </button>
+                    <a href="{{ url_for('products') }}" class="continue-shopping">
+                        Продолжить покупки
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% else %}
+        <div class="empty-cart">
+            <div class="empty-cart-icon">🛒</div>
+            <h2>Корзина пуста</h2>
+            <p>Добавьте товары, чтобы сделать заказ</p>
+            <a href="{{ url_for('products') }}" class="btn btn-primary">
+                Перейти к товарам
+            </a>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

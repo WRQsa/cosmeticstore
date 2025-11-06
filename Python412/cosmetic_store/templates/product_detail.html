@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="product-detail">
+    <div class="container">
+        <div class="product-detail-content">
+            <div class="product-images">
+                <div class="main-image">
+                    <img src="{{ product.image_url }}" alt="{{ product.name }}" onerror="this.style.display='none'; this.parentNode.innerHTML='<span>Фото товара</span>'">
+                </div>
+            </div>
+            
+            <div class="product-info">
+                <h1 class="product-title">{{ product.name }}</h1>
+                <p class="product-full-description">{{ product.full_description }}</p>
+                
+                <div class="product-meta">
+                    <div class="price-section">
+                        <span class="product-price">{{ product.price }} руб.</span>
+                    </div>
+                    
+                    <div class="product-category">
+                        <strong>Категория:</strong> {{ product.category }}
+                    </div>
+                    
+                    <div class="skin-type">
+                        <strong>Тип кожи:</strong> {{ product.skin_type }}
+                    </div>
+                </div>
+                
+                <div class="product-actions">
+                    <div class="quantity-selector">
+                        <label for="quantity">Количество:</label>
+                        <select id="quantity" class="quantity-select">
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                        </select>
+                    </div>
+                    
+                    <button class="btn btn-primary btn-large add-to-cart" 
+                            data-product-id="{{ product.id }}">
+                        Добавить в корзину
+                    </button>
+                    
+                    <a href="{{ url_for('products') }}" class="btn btn-secondary">
+                        Назад к товарам
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="order-success">
+    <div class="container">
+        <div class="success-card">
+            <div class="success-icon">✅</div>
+            <h1>Заказ успешно оформлен!</h1>
+            <p class="order-number">Номер вашего заказа: <strong>{{ order_number }}</strong></p>
+            
+            <div class="success-message">
+                <p>Благодарим вас за покупку! Мы отправили подтверждение на вашу электронную почту.</p>
+                <p>В ближайшее время с вами свяжется наш менеджер для уточнения деталей доставки.</p>
+            </div>
+            
+            <div class="order-details">
+                <h3>Детали заказа:</h3>
+                {% for item in order %}
+                <div class="order-item">
+                    <span>{{ item.product_name }} × {{ item.quantity }}</span>
+                    <span>{{ item.price * item.quantity }} руб.</span>
+                </div>
+                {% endfor %}
+                
+                <div class="order-total">
+                    <strong>Итого: {{ order[0].total_amount }} руб.</strong>
+                </div>
+            </div>
+            
+            <div class="success-actions">
+                <a href="{{ url_for('orders') }}" class="btn btn-primary">Мои заказы</a>
+                <a href="{{ url_for('products') }}" class="btn btn-secondary">Продолжить покупки</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+.order-success {
+    padding: 4rem 0;
+    background: linear-gradient(135deg, #fff5f9, #f8f8ff);
+    min-height: 70vh;
+}
+
+.success-card {
+    background: white;
+    padding: 3rem;
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.success-icon {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+}
+
+.order-number {
+    font-size: 1.2rem;
+    margin: 1rem 0;
+    padding: 1rem;
+    background: #f8f8ff;
+    border-radius: 10px;
+}
+
+.success-message {
+    margin: 2rem 0;
+    text-align: left;
+}
+
+.order-details {
+    background: #f8f8ff;
+    padding: 1.5rem;
+    border-radius: 10px;
+    margin: 2rem 0;
+    text-align: left;
+}
+
+.order-item {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.order-total {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 2px solid var(--primary);
+    text-align: right;
+    font-size: 1.2rem;
+}
+
+.success-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin-top: 2rem;
+}
+
+@media (max-width: 768px) {
+    .success-actions {
+        flex-direction: column;
+    }
+}
+</style>
+{% endblock %}

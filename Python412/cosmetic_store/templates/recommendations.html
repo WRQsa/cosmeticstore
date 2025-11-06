@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="products-page">
+    <div class="container">
+        <div class="page-header">
+            <h1 class="page-title">Персональные рекомендации</h1>
+            <p class="page-subtitle">На основе ваших предпочтений мы подобрали эти товары специально для вас</p>
+        </div>
+        
+        {% if products %}
+        <div class="products-grid">
+            {% for product in products %}
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="{{ product.image_url }}" alt="{{ product.name }}" onerror="this.style.display='none'; this.parentNode.innerHTML='<span>Фото товара</span>'">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">{{ product.name }}</h3>
+                    <p class="product-description">{{ product.description }}</p>
+                    <div class="product-price">{{ product.price }} руб.</div>
+                    <div class="product-actions">
+                        <a href="{{ url_for('product_detail', product_id=product.id) }}" class="btn btn-secondary">Подробнее</a>
+                        <button class="btn btn-primary add-to-cart" data-product-id="{{ product.id }}">
+                            В корзину
+                        </button>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <div class="empty-state-icon">🧐</div>
+            <h2>Пройдите опрос для получения рекомендаций</h2>
+            <p>Ответьте на несколько вопросов и мы подберет идеальную косметику для вас</p>
+            <a href="{{ url_for('index') }}#quiz" class="btn btn-primary">Пройти опрос</a>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

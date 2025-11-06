@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero">
+    <div class="container">
+        <h1>Персональный подбор косметики</h1>
+        <p>Мы проанализируем ваши предпочтения и особенности кожи, чтобы подобрать идеальные косметические средства именно для вас.</p>
+        {% if session.user_id %}
+            <a href="#quiz" class="btn">Начать подбор</a>
+        {% else %}
+            <a href="{{ url_for('register') }}" class="btn">Начать подбор</a>
+        {% endif %}
+    </div>
+</section>
+
+<section class="features" id="features">
+    <div class="container">
+        <h2 class="section-title">Как это работает</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">📝</div>
+                <h3>Ответьте на вопросы</h3>
+                <p>Пройдите небольшой опрос о ваших предпочтениях и особенностях кожи.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🧠</div>
+                <h3>Мы анализирует данные</h3>
+                <p>Мы обрабатывает ваши ответы и подбирает оптимальные решения.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💖</div>
+                <h3>Получите рекомендации</h3>
+                <p>Получите персонализированные рекомендации косметических средств и зарабатывайте баллы.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% if session.user_id %}
+<section class="quiz-section" id="quiz">
+    <div class="container">
+        <h2 class="section-title">Подбор косметики</h2>
+        <div class="quiz-container">
+            <div class="quiz-step active" id="step1">
+                <h3 class="quiz-question">Какой у вас тип кожи?</h3>
+                <div class="quiz-options">
+                    <div class="quiz-option" data-value="normal">Нормальная</div>
+                    <div class="quiz-option" data-value="dry">Сухая</div>
+                    <div class="quiz-option" data-value="oily">Жирная</div>
+                    <div class="quiz-option" data-value="combination">Комбинированная</div>
+                </div>
+                <div class="quiz-navigation">
+                    <button class="btn" disabled>Назад</button>
+                    <button class="btn next-step">Далее</button>
+                </div>
+            </div>
+            
+            <div class="quiz-step" id="step2">
+                <h3 class="quiz-question">Какие проблемы кожи вас беспокоят?</h3>
+                <div class="quiz-options">
+                    <div class="quiz-option" data-value="acne">Акне и воспаления</div>
+                    <div class="quiz-option" data-value="pigmentation">Пигментация</div>
+                    <div class="quiz-option" data-value="wrinkles">Морщины</div>
+                    <div class="quiz-option" data-value="sensitivity">Чувствительность</div>
+                </div>
+                <div class="quiz-navigation">
+                    <button class="btn prev-step">Назад</button>
+                    <button class="btn next-step">Далее</button>
+                </div>
+            </div>
+            
+            <div class="quiz-step" id="step3">
+                <h3 class="quiz-question">Какой бюджет вы рассматриваете?</h3>
+                <div class="quiz-options">
+                    <div class="quiz-option" data-value="budget">Бюджетный (до 1000 руб)</div>
+                    <div class="quiz-option" data-value="mid">Средний (1000-3000 руб)</div>
+                    <div class="quiz-option" data-value="premium">Премиум (от 3000 руб)</div>
+                </div>
+                <div class="quiz-navigation">
+                    <button class="btn prev-step">Назад</button>
+                    <button class="btn" id="get-recommendations">Получить рекомендации</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<section class="products">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Популярные товары</h2>
+            <a href="{{ url_for('products') }}" class="view-all">Смотреть все →</a>
+        </div>
+        <div class="products-grid">
+            {% for product in products %}
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="{{ product.image_url }}" alt="{{ product.name }}" onerror="this.style.display='none'; this.parentNode.innerHTML='<span>Фото товара</span>'">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">{{ product.name }}</h3>
+                    <p class="product-description">{{ product.description }}</p>
+                    <div class="product-price">{{ product.price }} руб.</div>
+                    <div class="product-actions">
+                        <a href="{{ url_for('product_detail', product_id=product.id) }}" class="btn btn-secondary">Подробнее</a>
+                        <button class="btn btn-primary add-to-cart" data-product-id="{{ product.id }}">
+                            В корзину
+                        </button>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

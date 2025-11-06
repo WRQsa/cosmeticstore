@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="profile-container">
+    <div class="profile-card">
+        <h2>Профиль пользователя</h2>
+        <div class="profile-info">
+            <p><strong>Имя пользователя:</strong> {{ user.username }}</p>
+            <p><strong>Email:</strong> {{ user.email }}</p>
+            <p><strong>Баллы:</strong> <span class="points">{{ user.points }}</span></p>
+            <p><strong>Тип кожи:</strong> {{ user.skin_type or 'Не указан' }}</p>
+            <p><strong>Проблемы кожи:</strong> {{ user.skin_problems or 'Не указаны' }}</p>
+            <p><strong>Бюджет:</strong> {{ user.budget or 'Не указан' }}</p>
+        </div>
+        
+        <div class="profile-actions">
+            <button class="btn" onclick="addPoints(10)">+10 баллов (тест)</button>
+            <a href="{{ url_for('recommendations') }}" class="btn">Мои рекомендации</a>
+            <a href="{{ url_for('cart') }}" class="btn">Корзина</a>
+            <a href="{{ url_for('orders') }}" class="btn">Мои заказы</a>
+        </div>
+    </div>
+</div>
+
+<script>
+function addPoints(points) {
+    fetch('/add_points', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({points: points})
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            document.querySelector('.points').textContent = data.new_points;
+            alert('Баллы добавлены!');
+        }
+    });
+}
+</script>
+{% endblock %}

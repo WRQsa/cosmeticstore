@@ -1,0 +1,207 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="order-detail-page">
+    <div class="container">
+        <div class="page-header">
+            <h1 class="page-title">Заказ #{{ order.order_number }}</h1>
+            <p class="page-subtitle">от {{ order.created_at }}</p>
+        </div>
+
+        <div class="order-detail-content">
+            <div class="order-info">
+                <div class="info-card">
+                    <h3>Информация о заказе</h3>
+                    <div class="info-row">
+                        <span>Статус:</span>
+                        <span class="status-badge {{ order.status }}">{{ order.status }}</span>
+                    </div>
+                    <div class="info-row">
+                        <span>Статус оплаты:</span>
+                        <span>{{ order.payment_status }}</span>
+                    </div>
+                    <div class="info-row">
+                        <span>Общая сумма:</span>
+                        <span class="total-amount">{{ order.total_amount }} руб.</span>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <h3>Данные доставки</h3>
+                    <div class="info-row">
+                        <span>Получатель:</span>
+                        <span>{{ order.customer_name }}</span>
+                    </div>
+                    <div class="info-row">
+                        <span>Адрес:</span>
+                        <span>{{ order.shipping_address }}</span>
+                    </div>
+                    <div class="info-row">
+                        <span>Телефон:</span>
+                        <span>{{ order.phone }}</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="order-items">
+                <h3>Состав заказа</h3>
+                {% for item in order_items %}
+                <div class="order-item-card">
+                    <div class="item-image">
+                        {% if item.image_url %}
+                        <img src="{{ item.image_url }}" alt="{{ item.product_name }}">
+                        {% else %}
+                        <span>Фото</span>
+                        {% endif %}
+                    </div>
+                    <div class="item-details">
+                        <h4>{{ item.product_name }}</h4>
+                        <div class="item-meta">
+                            <span>Количество: {{ item.quantity }}</span>
+                            <span>Цена: {{ item.price }} руб.</span>
+                        </div>
+                    </div>
+                    <div class="item-total">
+                        {{ item.quantity * item.price }} руб.
+                    </div>
+                </div>
+                {% endfor %}
+
+                <div class="order-summary">
+                    <div class="summary-row">
+                        <span>Товары:</span>
+                        <span>{{ order.total_amount }} руб.</span>
+                    </div>
+                    <div class="summary-row total">
+                        <span>Итого:</span>
+                        <span>{{ order.total_amount }} руб.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="order-actions">
+            <a href="{{ url_for('orders') }}" class="btn btn-secondary">← Назад к заказам</a>
+            <button class="btn btn-primary" onclick="window.print()">🖨️ Печать</button>
+        </div>
+    </div>
+</section>
+
+<style>
+.order-detail-content {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.info-card {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    margin-bottom: 1.5rem;
+}
+
+.info-card h3 {
+    margin-bottom: 1rem;
+    color: var(--dark);
+}
+
+.info-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.8rem;
+    padding-bottom: 0.8rem;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.total-amount {
+    font-weight: bold;
+    color: var(--primary);
+    font-size: 1.1rem;
+}
+
+.order-items {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+}
+
+.order-item-card {
+    display: flex;
+    gap: 1rem;
+    padding: 1rem;
+    border: 1px solid #f0f0f0;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    align-items: center;
+}
+
+.item-image {
+    width: 60px;
+    height: 60px;
+    background: #f8f9fa;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.item-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.item-details {
+    flex-grow: 1;
+}
+
+.item-details h4 {
+    margin-bottom: 0.5rem;
+    color: var(--dark);
+}
+
+.item-meta {
+    display: flex;
+    gap: 1rem;
+    color: #666;
+    font-size: 0.9rem;
+}
+
+.item-total {
+    font-weight: bold;
+    color: var(--primary);
+}
+
+.order-summary {
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 2px solid #f0f0f0;
+}
+
+.order-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+}
+
+@media (max-width: 768px) {
+    .order-detail-content {
+        grid-template-columns: 1fr;
+    }
+    
+    .order-item-card {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .order-actions {
+        flex-direction: column;
+    }
+}
+</style>
+{% endblock %}

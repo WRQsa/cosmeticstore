@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="checkout-page">
+    <div class="container">
+        <div class="page-header">
+            <h1 class="page-title">Оформление заказа</h1>
+        </div>
+
+        <div class="checkout-content">
+            <div class="checkout-form">
+                <h2>Данные для доставки</h2>
+                <form method="POST">
+                    <div class="form-group">
+                        <label for="customer_name">ФИО *</label>
+                        <input type="text" id="customer_name" name="customer_name" required 
+                               value="{{ session.username }}">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="shipping_address">Адрес доставки *</label>
+                        <textarea id="shipping_address" name="shipping_address" required 
+                                  placeholder="Город, улица, дом, квартира"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">Телефон *</label>
+                        <input type="tel" id="phone" name="phone" required 
+                               placeholder="+7 (999) 123-45-67">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="notes">Примечания к заказу</label>
+                        <textarea id="notes" name="notes" 
+                                  placeholder="Дополнительные пожелания..."></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-large">
+                        Подтвердить заказ
+                    </button>
+                </form>
+            </div>
+            
+            <div class="order-summary">
+                <h2>Ваш заказ</h2>
+                <div class="summary-card">
+                    {% for item in cart_items %}
+                    <div class="order-item">
+                        <span class="item-name">{{ item.name }} × {{ item.quantity }}</span>
+                        <span class="item-price">{{ item.price * item.quantity }} руб.</span>
+                    </div>
+                    {% endfor %}
+                    
+                    <div class="summary-divider"></div>
+                    
+                    <div class="summary-row">
+                        <span>Товары:</span>
+                        <span>{{ total }} руб.</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Налог:</span>
+                        <span>{{ tax }} руб.</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Доставка:</span>
+                        <span>{{ shipping_cost }} руб.</span>
+                    </div>
+                    <div class="summary-row total">
+                        <span>Итого:</span>
+                        <span>{{ final_total }} руб.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+.checkout-content {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 3rem;
+    align-items: start;
+}
+
+.checkout-form {
+    background: white;
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+}
+
+.order-summary {
+    position: sticky;
+    top: 2rem;
+}
+
+.order-item {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.8rem;
+    padding-bottom: 0.8rem;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.summary-divider {
+    height: 1px;
+    background: #ddd;
+    margin: 1rem 0;
+}
+
+@media (max-width: 768px) {
+    .checkout-content {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+{% endblock %}
